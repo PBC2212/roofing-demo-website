@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ DEMO — Professional Roofing Website Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #E8420A;
+    --accent-dark: #C03208;
+    --gold: #D4A017;
+    --dark: #0D0D0D;
+    --charcoal: #1A1A1A;
+    --steel: #2C2C2C;
+    --mid: #4A4A4A;
+    --light: #F5F3EF;
+    --white: #FFFFFF;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+    --font-condensed: 'Barlow Condensed', sans-serif;
+    --demo-yellow: #F5C400;
+    --demo-dark: #1A1500;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.4;
+  }
+
+  /* ===================================================
+     DEMO BANNER — fixed at very top
+     =================================================== */
+  .demo-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    background: var(--demo-yellow);
+    color: var(--demo-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 20px;
+    font-family: var(--font-condensed);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .demo-bar-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .demo-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse-dot 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .demo-bar a {
+    background: var(--demo-dark);
+    color: var(--demo-yellow);
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .demo-bar a:hover { background: var(--accent); color: white; }
+
+  /* offset everything below demo bar */
+  body { padding-top: 40px; }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 40px;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 5%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,66,10,0.2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  /* Logo placeholder box */
+  .logo-placeholder {
+    height: 44px;
+    padding: 0 16px;
+    background: rgba(245,196,0,0.12);
+    border: 1.5px dashed var(--demo-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-condensed);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--demo-yellow);
+    white-space: nowrap;
+    gap: 6px;
+  }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .logo-text .company-name-placeholder {
+    color: rgba(245,196,0,0.6);
+    font-style: normal;
+    border-bottom: 1px dashed rgba(245,196,0,0.4);
+  }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-condensed);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: white !important;
+    padding: 10px 22px;
+    font-family: var(--font-condensed) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent-dark) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span { display: block; width: 26px; height: 2px; background: white; transition: all 0.3s; }
+
+  /* ===== DEMO PLACEHOLDER STYLE ===== */
+  /* Yellow dashed highlights on placeholder text */
+  .ph {
+    color: rgba(245,196,0,0.75);
+    border-bottom: 1px dashed rgba(245,196,0,0.4);
+    font-style: normal;
+  }
+
+  /* Dashed box for image zones */
+  .img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245,196,0,0.04);
+    border: 2px dashed rgba(245,196,0,0.25);
+    gap: 12px;
+    z-index: 5;
+  }
+
+  .img-placeholder-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(245,196,0,0.1);
+    border: 2px dashed rgba(245,196,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .img-placeholder p {
+    font-family: var(--font-condensed);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,196,0,0.5);
+    text-align: center;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    margin-top: 72px;
+  }
+
+  .hero-left {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 6% 80px 8%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-condensed);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+    color: var(--white);
+  }
+
+  .hero-title .highlight {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    max-width: 420px;
+    margin-bottom: 48px;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 16px 36px;
+    font-family: var(--font-condensed);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,66,10,0.4); }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 16px 36px;
+    font-family: var(--font-condensed);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 42px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--font-condensed);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+  }
+
+  .hero-image-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a0a00 100%);
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60px;
+    width: 120px;
+    height: 100%;
+    background: var(--dark);
+    clip-path: polygon(60px 0, 100% 0, 40px 100%, 0 100%);
+    z-index: 6;
+  }
+
+  .hero-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--dark) 0%, transparent 30%),
+                linear-gradient(to top, var(--dark) 0%, transparent 40%);
+    z-index: 2;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 48px;
+    right: 48px;
+    z-index: 7;
+    background: var(--accent);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: spin-slow 20s linear infinite;
+  }
+
+  .hero-badge-inner {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 1;
+    color: white;
+  }
+
+  .hero-badge-label {
+    font-family: var(--font-condensed);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  /* ===== SERVICES BAND ===== */
+  .services-band { background: var(--accent); padding: 0 8%; overflow: hidden; }
+  .services-band-inner { display: flex; gap: 0; }
+  .service-pill {
+    padding: 18px 32px;
+    font-family: var(--font-condensed);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .service-pill:last-child { border-right: none; }
+  .service-pill svg { opacity: 0.8; }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 100px 8%; }
+
+  .section-label {
+    font-family: var(--font-condensed);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent); }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  .section-body {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+  }
+
+  /* ===== SERVICES GRID ===== */
+  #services { background: var(--charcoal); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 72px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--steel);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .service-card:hover::before { width: 100%; }
+  .service-card:hover { background: #333; transform: translateY(-4px); }
+
+  .service-card-number {
+    font-family: var(--font-display);
+    font-size: 72px;
+    line-height: 1;
+    color: rgba(255,255,255,0.05);
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-card-number { color: rgba(232,66,10,0.1); }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(232,66,10,0.12);
+    border: 1px solid rgba(232,66,10,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .service-card h3 { font-family: var(--font-display); font-size: 28px; letter-spacing: 1px; margin-bottom: 16px; }
+  .service-card p { font-size: 14px; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.5); }
+
+  /* ===== PROCESS ===== */
+  #process { background: var(--charcoal); text-align: center; }
+  #process .section-label { justify-content: center; }
+  #process .section-label::after { display: none; }
+  #process .section-title { margin: 0 auto 16px; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 72px;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent), var(--accent), transparent);
+    opacity: 0.4;
+  }
+
+  .process-step { padding: 40px 28px 36px; background: var(--steel); text-align: left; transition: background 0.3s; }
+  .process-step:hover { background: #383838; }
+
+  .step-number {
+    width: 72px;
+    height: 72px;
+    background: var(--dark);
+    border: 1px solid rgba(232,66,10,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--accent);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .process-step h3 { font-family: var(--font-display); font-size: 24px; letter-spacing: 1px; margin-bottom: 12px; }
+  .process-step p { font-size: 14px; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.5); }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials { background: var(--dark); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .testimonial-card {
+    background: var(--charcoal);
+    padding: 40px;
+    position: relative;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: var(--accent); }
+
+  .stars { display: flex; gap: 4px; margin-bottom: 24px; }
+
+  .testimonial-text { font-size: 15px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.7); margin-bottom: 32px; font-style: italic; }
+
+  .testimonial-author { display: flex; align-items: center; gap: 16px; }
+
+  .author-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--steel);
+    border: 1.5px dashed rgba(245,196,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-condensed);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(245,196,0,0.5);
+    border-radius: 50%;
+    flex-shrink: 0;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .author-info h4 { font-family: var(--font-condensed); font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+  .author-info p { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .quote-mark {
+    position: absolute;
+    top: 28px;
+    right: 32px;
+    font-family: Georgia, serif;
+    font-size: 80px;
+    line-height: 1;
+    color: rgba(232,66,10,0.12);
+  }
+
+  /* ===== CTA BAND ===== */
+  .cta-band {
+    background: var(--accent);
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .cta-band-title { font-family: var(--font-display); font-size: clamp(32px, 4vw, 56px); line-height: 1; color: white; }
+
+  .btn-white {
+    background: white;
+    color: var(--accent);
+    padding: 18px 44px;
+    font-family: var(--font-condensed);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-white:hover { background: var(--dark); color: white; transform: translateY(-2px); }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--charcoal); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; margin-top: 64px; }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+  .contact-item { display: flex; gap: 20px; align-items: flex-start; }
+
+  .contact-icon-box {
+    width: 48px;
+    height: 48px;
+    background: rgba(232,66,10,0.12);
+    border: 1px solid rgba(232,66,10,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label { font-family: var(--font-condensed); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .contact-item-value { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.85); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label { font-family: var(--font-condensed); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--steel);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: white;
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--charcoal); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    padding: 60px 8% 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand p { font-size: 14px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.4); margin-top: 20px; max-width: 280px; }
+
+  .footer-col h4 { font-family: var(--font-condensed); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { font-size: 14px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--accent); }
+
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.25); font-family: var(--font-condensed); letter-spacing: 1px; }
+
+  .license-badge { background: var(--steel); padding: 8px 16px; font-family: var(--font-condensed); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .license-badge span { color: var(--gold); }
+
+  /* ===== DEMO CALLOUT TOOLTIP (appears on hover of placeholder sections) ===== */
+  .demo-tooltip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245,196,0,0.1);
+    border: 1px dashed rgba(245,196,0,0.35);
+    padding: 5px 12px;
+    font-family: var(--font-condensed);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(245,196,0,0.6);
+    margin-top: 10px;
+  }
+
+  /* ===== MOBILE NAV ===== */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 112px;
+    left: 0;
+    right: 0;
+    background: rgba(13,13,13,0.98);
+    backdrop-filter: blur(12px);
+    z-index: 999;
+    padding: 24px 8%;
+    flex-direction: column;
+    gap: 4px;
+    border-bottom: 1px solid rgba(232,66,10,0.2);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: var(--font-condensed); font-size: 18px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.8); text-decoration: none; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06); transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--accent); }
+
+  /* ===== DEMO OWNERSHIP SECTION ===== */
+  .demo-own {
+    background: linear-gradient(135deg, #0a0800 0%, #1a1200 100%);
+    border-top: 3px solid var(--demo-yellow);
+    padding: 80px 8%;
+    text-align: center;
+  }
+
+  .demo-own-eyebrow {
+    font-family: var(--font-condensed);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--demo-yellow);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .demo-own-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.95;
+    color: white;
+    margin-bottom: 24px;
+  }
+
+  .demo-own-title span { color: var(--demo-yellow); }
+
+  .demo-own-body {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.6);
+    max-width: 600px;
+    margin: 0 auto 48px;
+  }
+
+  .demo-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 860px;
+    margin: 0 auto 52px;
+  }
+
+  .demo-feature {
+    background: rgba(245,196,0,0.06);
+    border: 1px solid rgba(245,196,0,0.12);
+    padding: 28px 24px;
+    text-align: left;
+  }
+
+  .demo-feature-icon {
+    color: var(--demo-yellow);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .demo-feature h4 {
+    font-family: var(--font-condensed);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .demo-feature p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+
+  .btn-demo-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--demo-yellow);
+    color: var(--demo-dark);
+    padding: 18px 48px;
+    font-family: var(--font-condensed);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-demo-cta:hover { background: white; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,196,0,0.3); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .demo-features { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 6% 60px; }
+    .hero-right { height: 320px; }
+    .hero-right::before { display: none; }
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .process-steps::before { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .cta-band { flex-direction: column; text-align: center; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    nav .nav-cta { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 72px 6%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .services-band-inner { flex-wrap: wrap; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .demo-features { grid-template-columns: 1fr; }
+    .demo-bar { font-size: 11px; gap: 10px; }
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===== DEMO BANNER ===== -->
+<div class="demo-bar">
+  <div class="demo-bar-label">
+    <div class="demo-dot"></div>
+    This is a live demo — your logo, name & info goes here
+  </div>
+  <span style="opacity:0.4;">|</span>
+  <span>Everything you see is fully customizable</span>
+  <a href="#demo-own">Get This Site →</a>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="logo-placeholder">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Your Logo Here
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why-us">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Quote</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#why-us" onclick="closeMobile()">About</a>
+  <a href="#process" onclick="closeMobile()">Process</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Get Free Quote</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="home" class="hero" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Licensed &amp; Insured Roofing Contractors</p>
+    <h1 class="hero-title">
+      BUILT TO
+      <span class="highlight">LAST.</span>
+      BUILT TO
+      PROTECT.
+    </h1>
+    <p class="hero-subtitle">
+      Premium roofing solutions for residential and commercial properties.
+      Quality craftsmanship backed by decades of expertise and a lifetime warranty guarantee.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Get Free Estimate
+      </a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number ph">##</div>
+        <div class="stat-label">Years Experience</div>
+        <div class="demo-tooltip">← Your number</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number ph">###</div>
+        <div class="stat-label">Roofs Completed</div>
+        <div class="demo-tooltip">← Your number</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number ph">##%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+        <div class="demo-tooltip">← Your number</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-bg"></div>
+    <div class="img-placeholder" style="z-index:3;">
+      <div class="img-placeholder-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(245,196,0,0.6)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      </div>
+      <p>Your Hero Photo<br>Goes Here</p>
+    </div>
+    <div class="hero-image-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">##</div>
+      <div class="hero-badge-label">Years in Business</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES BAND ===== -->
+<div class="services-band">
+  <div class="services-band-inner">
+    <div class="service-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Residential Roofing
+    </div>
+    <div class="service-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Commercial Roofing
+    </div>
+    <div class="service-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      Repairs &amp; Restoration
+    </div>
+    <div class="service-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Storm Damage
+    </div>
+    <div class="service-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Free Inspections
+    </div>
+  </div>
+</div>
+
+<!-- ===== SERVICES SECTION ===== -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">ROOFING<br>SERVICES</h2>
+    </div>
+    <p class="section-body">
+      From complete roof replacements to emergency repairs, we deliver premium craftsmanship on every project. All work is backed by our comprehensive warranty.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-card-number">01</div>
+      <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+      <h3>ROOF REPLACEMENT</h3>
+      <p>Complete tear-off and full roof replacement using premium materials including asphalt, metal, tile, and flat roofing systems.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-card-number">02</div>
+      <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+      <h3>REPAIRS &amp; PATCHING</h3>
+      <p>Fast, reliable repairs for leaks, missing shingles, flashing failures, and any other roofing issues — residential or commercial.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-card-number">03</div>
+      <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>STORM DAMAGE</h3>
+      <p>Emergency storm response and full insurance claim assistance. We work directly with your insurer to maximize your settlement.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-card-number">04</div>
+      <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3>COMMERCIAL ROOFING</h3>
+      <p>Large-scale commercial installs including flat/low-slope systems, TPO, EPDM, modified bitumen, and metal roofing.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-card-number">05</div>
+      <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+      <h3>MAINTENANCE PLANS</h3>
+      <p>Annual inspection and maintenance programs to extend roof life, catch issues early, and protect your investment long-term.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-card-number">06</div>
+      <div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+      <h3>GUTTERS &amp; DRAINAGE</h3>
+      <p>Complete gutter installation, cleaning, repair, and downspout solutions to protect your foundation and siding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why-us" style="padding:0;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;">
+    <div style="background:var(--steel);padding:100px 8%;display:flex;flex-direction:column;justify-content:center;">
+      <p class="section-label">Why Choose Us</p>
+      <h2 class="section-title">THE <span class="ph">[YOUR CO.]</span><br>DIFFERENCE</h2>
+      <p class="section-body" style="margin-bottom:48px;">
+        We're not just roofers — we're craftsmen who take pride in protecting what matters most to you. Every project gets the same elite treatment, whether it's a small repair or a full commercial build.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgba(255,255,255,0.04);border-left:3px solid var(--accent);" class="fade-up">
+          <div style="width:36px;height:36px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+          </div>
+          <div>
+            <div style="font-family:var(--font-condensed);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Lifetime Workmanship Warranty</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px;">We stand behind every nail, every shingle, every job.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgba(255,255,255,0.04);border-left:3px solid var(--accent);" class="fade-up">
+          <div style="width:36px;height:36px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+          </div>
+          <div>
+            <div style="font-family:var(--font-condensed);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Licensed &amp; Fully Insured</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px;">State-licensed contractors with full liability coverage.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgba(255,255,255,0.04);border-left:3px solid var(--accent);" class="fade-up">
+          <div style="width:36px;height:36px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+          </div>
+          <div>
+            <div style="font-family:var(--font-condensed);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">24/7 Emergency Response</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px;">Rapid response for storm damage and urgent repairs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--dark);padding:100px 8%;display:flex;flex-direction:column;justify-content:center;border-left:4px solid var(--accent);">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+        <div style="background:var(--charcoal);padding:48px 36px;">
+          <div style="font-family:var(--font-display);font-size:72px;color:var(--accent);line-height:1;" class="ph">##+</div>
+          <div style="font-family:var(--font-condensed);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:8px;">Years of Experience</div>
+        </div>
+        <div style="background:var(--charcoal);padding:48px 36px;">
+          <div style="font-family:var(--font-display);font-size:72px;color:var(--accent);line-height:1;" class="ph">###</div>
+          <div style="font-family:var(--font-condensed);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:8px;">Projects Completed</div>
+        </div>
+        <div style="background:var(--charcoal);padding:48px 36px;">
+          <div style="font-family:var(--font-display);font-size:72px;color:var(--accent);line-height:1;">5★</div>
+          <div style="font-family:var(--font-condensed);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:8px;">Average Rating</div>
+        </div>
+        <div style="background:var(--charcoal);padding:48px 36px;">
+          <div style="font-family:var(--font-display);font-size:72px;color:var(--accent);line-height:1;">48h</div>
+          <div style="font-family:var(--font-condensed);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:8px;">Estimate Turnaround</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+  <p class="section-label" style="justify-content:center;">How It Works</p>
+  <h2 class="section-title" style="text-align:center;max-width:100%;">OUR PROCESS</h2>
+  <p class="section-body" style="margin:0 auto;text-align:center;">Simple, transparent, and stress-free from first call to final inspection.</p>
+  <div class="process-steps">
+    <div class="process-step fade-up">
+      <div class="step-number">01</div>
+      <h3>FREE INSPECTION</h3>
+      <p>We come to you for a no-obligation roof inspection and detailed assessment of your roofing needs.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-number">02</div>
+      <h3>DETAILED QUOTE</h3>
+      <p>Receive a transparent, itemized estimate with material options and financing plans within 48 hours.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-number">03</div>
+      <h3>EXPERT INSTALL</h3>
+      <p>Our certified crew completes your project efficiently, cleanly, and to the highest quality standards.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="step-number">04</div>
+      <h3>FINAL WALKTHROUGH</h3>
+      <p>We inspect every detail together and only close out when you're 100% satisfied with the results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <p class="section-label">What Clients Say</p>
+  <h2 class="section-title">YOUR REVIEWS<br>GO HERE</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text ph" style="color:rgba(245,196,0,0.5);border:1px dashed rgba(245,196,0,0.2);padding:16px;font-style:normal;">[ Your client's review goes here. Share their experience — what they loved, how the job went, and why they'd recommend you. ]</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">Photo</div>
+        <div class="author-info">
+          <h4 class="ph">Client Name</h4>
+          <p class="ph">Homeowner — Your City, State</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text ph" style="color:rgba(245,196,0,0.5);border:1px dashed rgba(245,196,0,0.2);padding:16px;font-style:normal;">[ Your second client review goes here. Real reviews build real trust. We'll plug in your Google or Facebook reviews. ]</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">Photo</div>
+        <div class="author-info">
+          <h4 class="ph">Client Name</h4>
+          <p class="ph">Property Owner — Your City, State</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testimonial-text ph" style="color:rgba(245,196,0,0.5);border:1px dashed rgba(245,196,0,0.2);padding:16px;font-style:normal;">[ Third client review goes here. A commercial client or property manager review really adds credibility to your business. ]</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">Photo</div>
+        <div class="author-info">
+          <h4 class="ph">Client Name</h4>
+          <p class="ph">Property Manager — Your City, State</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BAND ===== -->
+<div class="cta-band">
+  <h2 class="cta-band-title">READY FOR A<br>FREE ESTIMATE?</h2>
+  <a href="#contact" class="btn-white">Schedule Inspection →</a>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">REQUEST A FREE<br>QUOTE</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value ph">(Your Phone Number)</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value ph">yourname@yourcompany.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="contact-item-label">Service Area</div>
+          <div class="contact-item-value ph">Your City &amp; Surrounding Area</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8420A" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+        <div>
+          <div class="contact-item-label">Business Hours</div>
+          <div class="contact-item-value ph">Your Business Hours</div>
+        </div>
+      </div>
+      <div style="background:var(--steel);padding:28px;margin-top:8px;border:1.5px dashed rgba(245,196,0,0.2);">
+        <div style="font-family:var(--font-condensed);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--demo-yellow);margin-bottom:12px;opacity:0.7;">Your License &amp; Credentials</div>
+        <p style="font-size:13px;color:rgba(245,196,0,0.4);line-height:1.8;" class="ph">
+          State License #: Your License #<br>
+          Insurance Policy #: Your Policy #<br>
+          Your Certifications Here<br>
+          Your Affiliations Here
+        </p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(555) 555-5555"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@email.com"></div>
+      </div>
+      <div class="form-group"><label>Property Address</label><input type="text" placeholder="123 Main St, City, State"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Full Roof Replacement</option>
+            <option>Roof Repair</option>
+            <option>Storm Damage</option>
+            <option>Commercial Roofing</option>
+            <option>Maintenance Inspection</option>
+            <option>Gutters &amp; Drainage</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Property Type</label>
+          <select>
+            <option value="">Select type...</option>
+            <option>Single Family Home</option>
+            <option>Multi-Family</option>
+            <option>Commercial Building</option>
+            <option>Industrial</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Additional Details</label><textarea placeholder="Tell us about your project, any concerns, or questions..."></textarea></div>
+      <button class="btn-primary" type="button" style="align-self:flex-start;cursor:pointer;" onclick="alert('Demo form — no data submitted. To get this site for your business, contact Imani at (248) 678-4819 or imani@imebizautomation.com')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+        Send My Request
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-placeholder" style="width:fit-content;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        Your Logo
+      </div>
+      <p class="ph">Your company tagline and short description goes here. Tell customers who you are and what you stand for in 1–2 sentences.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Roof Replacement</a></li>
+        <li><a href="#services">Repairs &amp; Patching</a></li>
+        <li><a href="#services">Storm Damage</a></li>
+        <li><a href="#services">Commercial Roofing</a></li>
+        <li><a href="#services">Maintenance Plans</a></li>
+        <li><a href="#services">Gutters</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why-us">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Financing</a></li>
+        <li><a href="#">Insurance Claims</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:2486784819">(248) 678-4819</a></li>
+        <li><a href="mailto:imani@imebizautomation.com">imani@imebizautomation.com</a></li>
+        <li><a href="#" class="ph">Your City, State</a></li>
+        <li><a href="#" class="ph">Your Hours</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="ph">© 2025 Your Company Name. All rights reserved. State License #Your-License</p>
+    <div class="license-badge">Licensed <span>✓</span> &nbsp; Insured <span>✓</span> &nbsp; Bonded <span>✓</span></div>
+  </div>
+</footer>
+
+<!-- ===== DEMO OWN THIS SITE SECTION ===== -->
+<div class="demo-own" id="demo-own">
+  <p class="demo-own-eyebrow">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+    You're Looking at a Demo
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+  </p>
+  <h2 class="demo-own-title">THIS SITE COULD BE<br><span>YOURS.</span></h2>
+  <p class="demo-own-body">
+    Everything you just scrolled through — the design, the layout, the contact form, the animations — gets customized with your company name, logo, colors, photos, and real information. Your professional roofing website, ready to go live.
+  </p>
+  <div class="demo-features">
+    <div class="demo-feature">
+      <div class="demo-feature-icon">🎨</div>
+      <h4>Your Brand Colors &amp; Logo</h4>
+      <p>We swap in your exact brand colors, logo, and fonts so it looks built for you from day one.</p>
+    </div>
+    <div class="demo-feature">
+      <div class="demo-feature-icon">📍</div>
+      <h4>Your Info &amp; Service Area</h4>
+      <p>Phone, email, address, service area, hours, license numbers — all updated to your real details.</p>
+    </div>
+    <div class="demo-feature">
+      <div class="demo-feature-icon">⭐</div>
+      <h4>Your Real Reviews</h4>
+      <p>We pull in your actual Google or Facebook reviews so new customers see your real reputation.</p>
+    </div>
+    <div class="demo-feature">
+      <div class="demo-feature-icon">📸</div>
+      <h4>Your Project Photos</h4>
+      <p>Your own before/after photos and team images replace the placeholders throughout the site.</p>
+    </div>
+    <div class="demo-feature">
+      <div class="demo-feature-icon">📬</div>
+      <h4>Live Contact Form</h4>
+      <p>The quote form gets connected to your email or CRM so leads go straight to you instantly.</p>
+    </div>
+    <div class="demo-feature">
+      <div class="demo-feature-icon">🚀</div>
+      <h4>Hosted &amp; Live Instantly</h4>
+      <p>We publish it to a permanent web address you can share with every potential customer.</p>
+    </div>
+  </div>
+  <a href="mailto:imani@imebizautomation.com" class="btn-demo-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    I Want This Site — Contact Me
+  </a>
+</div>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => { mobileMenu.classList.toggle('open'); });
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
+  });
+</script>
+</body>
+</html>
